@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>雲山環保特攻隊｜《立足雲山看世界》115上 互動英語教材</title>
+<style>
+  :root {
+    --bg: #f4faf5;
+    --card: #ffffff;
+    --green-deep: #184e3b;
+    --green-main: #2d7a4f;
+    --green-soft: #e4f4ea;
+    --blue-main: #1f789c;
+    --blue-soft: #e3f3fa;
+    --amber-main: #e67e22;
+    --amber-soft: #fef2e4;
+    --purple-main: #7b52ab;
+    --purple-soft: #f2ebfb;
+    --danger: #d94848;
+    --danger-soft: #fdecec;
+    --text: #1f2d27;
+    --muted: #586c63;
+    --border: #d4e5da;
+    --shadow: 0 10px 26px rgba(24, 78, 59, 0.09);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, #e7f6ec 0%, #f7fbf8 45%, #eef7fb 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  /* Top Hero Navigation Bar */
+  header {
+    background: linear-gradient(135deg, var(--green-deep) 0%, #23684a 60%, #1e6e85 100%);
+    color: #fff;
+    padding: 16px 22px;
+    box-shadow: 0 6px 20px rgba(24, 78, 59, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.16);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    border: 2px solid rgba(255,255,255,0.28);
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.28rem;
+    letter-spacing: 0.5px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: #cce8d8;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-btn {
+    border: 1.5px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+  .pill-btn.active { background: #f8b756; color: #1b3828; border-color: #f8b756; }
+
+  .score-badge {
+    background: #fff;
+    color: var(--green-deep);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1140px;
+    margin: 20px auto 0;
+    padding: 0 18px;
+  }
+
+  /* Mission Tabs */
+  .tabs-wrap {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 860px) {
+    .tabs-wrap { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(24,78,59,0.05);
+    font-family: inherit;
+    position: relative;
+  }
+  .tab-btn:hover { transform: translateY(-2px); border-color: var(--green-main); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #216646, #2d8055);
+    color: #fff;
+    border-color: #184e3b;
+    box-shadow: 0 8px 18px rgba(33,102,70,0.28);
+  }
+  .tab-btn.active .tab-sub { color: #d6f0e1; }
+  .tab-icon { font-size: 1.7rem; line-height: 1; flex-shrink: 0; }
+  .tab-title { font-weight: 800; font-size: 0.96rem; display: block; }
+  .tab-sub { font-size: 0.75rem; color: var(--muted); display: block; margin-top: 2px; }
+  .badge-check {
+    position: absolute;
+    top: -7px;
+    right: -6px;
+    background: #f59e0b;
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.78rem;
+    display: none;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .tab-btn.completed .badge-check { display: grid; }
+
+  /* Panels */
+  .panel { display: none; animation: fadeIn 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed var(--border);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--green-deep);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .unit-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: var(--green-soft);
+    color: var(--green-main);
+  }
+  .unit-tag.blue { background: var(--blue-soft); color: var(--blue-main); }
+  .unit-tag.amber { background: var(--amber-soft); color: var(--amber-main); }
+  .unit-tag.purple { background: var(--purple-soft); color: var(--purple-main); }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--green-main); color: #fff; box-shadow: 0 4px 12px rgba(45,122,79,0.28); }
+  .btn-blue { background: var(--blue-main); color: #fff; box-shadow: 0 4px 12px rgba(31,120,156,0.28); }
+  .btn-amber { background: var(--amber-main); color: #fff; box-shadow: 0 4px 12px rgba(230,126,34,0.28); }
+  .btn-outline { background: #fff; color: var(--green-deep); border: 2px solid var(--border); }
+  .btn-outline:hover { border-color: var(--green-main); background: var(--green-soft); }
+  .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 10px; }
+
+  /* Home Hero & Passport */
+  .hero-banner {
+    background: linear-gradient(125deg, #1b583f 0%, #2b7b52 55%, #237494 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 14px 30px rgba(24,78,59,0.2);
+  }
+  @media (max-width: 780px) { .hero-banner { grid-template-columns: 1fr; } }
+  .hero-banner h2 { margin: 0 0 10px; font-size: 1.85rem; line-height: 1.25; }
+  .hero-banner p { margin: 0 0 16px; color: #dcf3e5; line-height: 1.65; font-size: 1rem; }
+  .passport-box {
+    background: rgba(255,255,255,0.14);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    border-radius: 18px;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+  }
+  .passport-box h3 { margin: 0 0 10px; font-size: 1rem; color: #ffe1a8; }
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .eco-badge {
+    background: rgba(0,0,0,0.18);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    opacity: 0.58;
+    transition: all 0.25s ease;
+  }
+  .eco-badge.earned {
+    background: rgba(255,255,255,0.95);
+    color: var(--green-deep);
+    opacity: 1;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+  .eco-badge span.ico { font-size: 1.4rem; }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .map-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .map-grid { grid-template-columns: 1fr; } }
+  .map-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+  }
+  .map-card:hover { transform: translateY(-4px); border-color: var(--green-main); box-shadow: var(--shadow); }
+  .map-card .big-ico { font-size: 2.3rem; margin-bottom: 8px; }
+  .map-card h3 { margin: 6px 0 6px; font-size: 1.08rem; color: var(--green-deep); }
+  .map-card p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+  /* Mode Switcher inside Unit */
+  .sub-switch {
+    display: inline-flex;
+    background: #ebf3ee;
+    padding: 4px;
+    border-radius: 14px;
+    gap: 4px;
+  }
+  .sub-switch button {
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: inherit;
+  }
+  .sub-switch button.active {
+    background: #fff;
+    color: var(--green-deep);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  /* U1 Flashcards */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 14px;
+  }
+  .vocab-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .vocab-card:hover { transform: translateY(-4px); border-color: var(--green-main); box-shadow: 0 8px 20px rgba(45,122,79,0.14); }
+  .vocab-card.speaking { border-color: var(--amber-main); background: var(--amber-soft); transform: scale(1.02); }
+  .vocab-emoji { font-size: 3rem; margin-bottom: 6px; display: block; }
+  .vocab-en { font-size: 1.32rem; font-weight: 900; color: var(--green-deep); letter-spacing: 0.3px; }
+  .vocab-zh { font-size: 0.95rem; color: var(--muted); margin: 4px 0 8px; font-weight: 700; }
+  .vocab-sent {
+    font-size: 0.82rem;
+    background: var(--green-soft);
+    color: var(--green-deep);
+    padding: 6px 8px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .zh-hint.hidden { opacity: 0; user-select: none; }
+
+  /* U1 Sorting Game */
+  .game-arena {
+    background: linear-gradient(180deg, #eff8f2 0%, #ffffff 100%);
+    border: 2px solid #c9e2d1;
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .game-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: #fff;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+  }
+  .hud-stat { font-weight: 800; font-size: 0.95rem; color: var(--green-deep); }
+  .hud-stat span { color: var(--amber-main); font-size: 1.12rem; }
+  .item-stage {
+    text-align: center;
+    background: #fff;
+    border: 2.5px dashed #8bc0a0;
+    border-radius: 20px;
+    padding: 22px 16px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .drag-item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, #fffdf9, #fff4e3);
+    border: 2.5px solid #f0b265;
+    border-radius: 20px;
+    padding: 14px 28px;
+    cursor: grab;
+    box-shadow: 0 8px 18px rgba(230,126,34,0.18);
+    transition: transform 0.2s ease;
+  }
+  .drag-item:active { cursor: grabbing; transform: scale(1.05); }
+  .drag-item .big-e { font-size: 3.6rem; line-height: 1.1; }
+  .drag-item .item-label { font-size: 1.25rem; font-weight: 900; color: var(--green-deep); margin-top: 6px; }
+  .drag-item .item-zh { font-size: 0.9rem; color: var(--muted); font-weight: 700; }
+
+  .bins-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 920px) { .bins-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 560px) { .bins-grid { grid-template-columns: repeat(2, 1fr); } }
+  .bin-btn {
+    background: #fff;
+    border: 2.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.16s ease;
+    font-family: inherit;
+  }
+  .bin-btn:hover, .bin-btn.drag-over {
+    transform: translateY(-4px);
+    border-color: var(--green-main);
+    background: var(--green-soft);
+    box-shadow: 0 8px 16px rgba(45,122,79,0.16);
+  }
+  .bin-btn .bin-ico { font-size: 2rem; display: block; margin-bottom: 4px; }
+  .bin-btn .bin-en { font-weight: 900; font-size: 0.95rem; color: var(--green-deep); display: block; }
+  .bin-btn .bin-zh { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 2px; }
+
+  .feedback-banner {
+    min-height: 52px;
+    margin-top: 14px;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    background: #f2f7f4;
+    color: var(--muted);
+  }
+  .feedback-banner.ok { background: #dcf5e6; color: #166534; border: 1.5px solid #86efac; }
+  .feedback-banner.err { background: var(--danger-soft); color: #991b1b; border: 1.5px solid #fca5a5; }
+
+  /* U2 3R Section */
+  .r3-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 780px) { .r3-grid { grid-template-columns: 1fr; } }
+  .r3-card {
+    border-radius: 18px;
+    padding: 20px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    position: relative;
+  }
+  .r3-card:hover { transform: translateY(-4px); }
+  .r3-card.reduce { background: linear-gradient(135deg, #d9702c, #ec9347); }
+  .r3-card.reuse  { background: linear-gradient(135deg, #1f789c, #3799bd); }
+  .r3-card.recycle{ background: linear-gradient(135deg, #277349, #3b9c65); }
+  .r3-card h3 { margin: 4px 0; font-size: 1.6rem; }
+  .r3-card .r3-sub { font-size: 0.95rem; opacity: 0.92; font-weight: 700; margin-bottom: 10px; }
+  .r3-card .r3-ex {
+    background: rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .scenario-box {
+    background: #fff;
+    border: 2px solid #c5dff0;
+    border-radius: 20px;
+    padding: 22px;
+    text-align: center;
+  }
+  .scenario-emoji { font-size: 3.8rem; margin-bottom: 8px; }
+  .scenario-zh { font-size: 1.24rem; font-weight: 900; color: var(--green-deep); margin-bottom: 6px; }
+  .scenario-en { font-size: 1.04rem; color: var(--blue-main); font-weight: 700; margin-bottom: 18px; }
+  .r3-choice-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 720px;
+    margin: 0 auto 14px;
+  }
+  @media (max-width: 600px) { .r3-choice-row { grid-template-columns: 1fr; } }
+  .r3-choice-btn {
+    border: 2.5px solid var(--border);
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+  .r3-choice-btn:hover { transform: translateY(-3px); border-color: var(--blue-main); background: var(--blue-soft); }
+  .r3-choice-btn .big-word { font-size: 1.35rem; font-weight: 900; display: block; color: var(--green-deep); }
+  .r3-choice-btn .sub-word { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+
+  /* U3 Picture Book */
+  .book-stage {
+    background: linear-gradient(135deg, #fffdf8, #f2faf4);
+    border: 3px solid #b8dcc5;
+    border-radius: 24px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 24px;
+    align-items: center;
+    box-shadow: 0 12px 26px rgba(24,78,59,0.08);
+  }
+  @media (max-width: 780px) { .book-stage { grid-template-columns: 1fr; } }
+  .book-illus {
+    border-radius: 20px;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    text-align: center;
+    position: relative;
+  }
+  .book-page-num {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    background: rgba(255,255,255,0.88);
+    color: var(--green-deep);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.82rem;
+  }
+  .book-art { font-size: 5.5rem; line-height: 1.1; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12)); }
+  .book-text-en {
+    font-size: 1.72rem;
+    font-weight: 900;
+    color: var(--green-deep);
+    line-height: 1.4;
+    margin: 0 0 12px;
+  }
+  .book-text-en .hl {
+    background: #fef08a;
+    padding: 0 6px;
+    border-radius: 8px;
+  }
+  .book-text-zh {
+    font-size: 1.08rem;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+  .book-tip {
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-main);
+    padding: 10px 14px;
+    border-radius: 0 12px 12px 0;
+    font-size: 0.9rem;
+    color: var(--green-deep);
+    margin-bottom: 16px;
+  }
+  .book-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .dots-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .page-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .page-dot.active { background: var(--green-main); color: #fff; border-color: var(--green-main); }
+  .page-dot.read { background: #fde68a; border-color: #f59e0b; color: #78350f; }
+  .page-dot.active.read { background: var(--green-main); color: #fff; border-color: #f59e0b; }
+
+  /* U3 Quiz */
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (max-width: 640px) { .quiz-options { grid-template-columns: 1fr; } }
+  .quiz-opt {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    transition: all 0.16s ease;
+  }
+  .quiz-opt:hover { border-color: var(--blue-main); background: var(--blue-soft); }
+
+  /* Mission 4 Poster Studio */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .studio-grid { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: var(--green-soft);
+    color: var(--green-deep);
+    border: 1.5px solid #bfe0cc;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip:hover, .chip.active { background: var(--green-main); color: #fff; border-color: var(--green-main); }
+
+  .poster-preview-wrap {
+    text-align: center;
+  }
+  #posterCanvas {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(24,78,59,0.18);
+    border: 3px solid #fff;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--green-deep);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.25s ease;
+    z-index: 99;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">🌿</div>
+      <div>
+        <h1>雲山環保特攻隊｜Eco Heroes of Yunshan</h1>
+        <p>臺南市永康區復興國小・115 上學期 五年級《立足雲山看世界》互動英語教材</p>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <button id="btnSpeed" class="pill-btn" onclick="toggleSpeed()">🐢 語速：標準 1.0x</button>
+      <button id="btnZh" class="pill-btn active" onclick="toggleZh()">🇹🇼 中文提示：開</button>
+      <button id="btnSfx" class="pill-btn active" onclick="toggleSfx()">🔔 音效：開</button>
+      <div class="score-badge">⭐ <span id="totalScore">0</span> 分</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Navigation Tabs -->
+  <div class="tabs-wrap">
+    <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="tab-icon">🗺️</span>
+      <span><span class="tab-title">任務總部</span><span class="tab-sub">護照與課程地圖</span></span>
+    </button>
+    <button class="tab-btn" id="tab-u1" data-tab="u1" onclick="switchTab('u1')">
+      <span class="tab-icon">♻️</span>
+      <span><span class="tab-title">U1 資源分類</span><span class="tab-sub">I can sort the garbage.</span></span>
+      <span class="badge-check">★</span>
+    </button>
+    <button class="tab-btn" id="tab-u2" data-tab="u2" onclick="switchTab('u2')">
+      <span class="tab-icon">🌱</span>
+      <span><span class="tab-title">U2 3R 環保行動</span><span class="tab-sub">Reuse・Reduce・Recycle</span></span>
+      <span class="badge-check">★</span>
+    </button>
+    <button class="tab-btn" id="tab-u3" data-tab="u3" onclick="switchTab('u3')">
+      <span class="tab-icon">📖</span>
+      <span><span class="tab-title">U3 繪本探索</span><span class="tab-sub">10 Things I Can Do</span></span>
+      <span class="badge-check">★</span>
+    </button>
+    <button class="tab-btn" id="tab-u4" data-tab="u4" onclick="switchTab('u4')">
+      <span class="tab-icon">🎨</span>
+      <span><span class="tab-title">英文標語工坊</span><span class="tab-sub">總結發表與海報下載</span></span>
+      <span class="badge-check">★</span>
+    </button>
+  </div>
+
+  <!-- ================= PANEL 0: HOME ================= -->
+  <section id="panel-home" class="panel active">
+    <div class="hero-banner">
+      <div>
+        <h2>歡迎來到雲山農場！<br>一起用英語守護我們的家鄉 🌍</h2>
+        <p>這學期《立足雲山看世界：環保行動護雲山》要帶大家挑戰四大環保關卡！點選每個單字和句子都能聽見英語發音，完成闖關蒐集 4 枚「雲山環保英雄徽章」，最後還能設計並下載你專屬的英文愛地球海報喔！</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-amber" onclick="switchTab('u1')">🚀 從第一關出發！</button>
+          <button class="btn btn-outline" onclick="speak('Welcome to Yunshan Farm! Let us protect our world together!')">🔊 聽歡迎語音</button>
+          <button class="btn btn-outline btn-sm" onclick="resetProgress()" style="opacity:0.85;">🔄 重設闖關進度</button>
+        </div>
+      </div>
+      <div class="passport-box">
+        <h3>🏅 我的雲山環保英雄護照（<span id="badgeCount">0</span> / 4）</h3>
+        <div class="badge-grid">
+          <div class="eco-badge" id="badge-u1"><span class="ico">🗑️</span><span>U1 分類小達人</span></div>
+          <div class="eco-badge" id="badge-u2"><span class="ico">🔄</span><span>U2 3R 行動王</span></div>
+          <div class="eco-badge" id="badge-u3"><span class="ico">📚</span><span>U3 繪本朗讀家</span></div>
+          <div class="eco-badge" id="badge-u4"><span class="ico">🌟</span><span>U4 雲山環保大使</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-card">
+        <div>
+          <span class="unit-tag">第 1–7 週｜14 節</span>
+          <div class="big-ico">♻️</div>
+          <h3>U1 資源分類</h3>
+          <p>學習 7 個回收單字（paper, can, plastic, bottle, glass, metal, kitchen waste）與句型 <b>I can sort the garbage.</b>，挑戰雲山分類大作戰！</p>
+        </div>
+        <button class="btn btn-primary" onclick="switchTab('u1')">進入 U1 關卡 →</button>
+      </div>
+
+      <div class="map-card">
+        <div>
+          <span class="unit-tag blue">第 8–14 週｜14 節</span>
+          <div class="big-ico">🌱</div>
+          <h3>U2 3R 環保行動</h3>
+          <p>認識 <b>Reduce、Reuse、Recycle</b> 單字意義，挑戰 8 道雲山生活救援情境，開口用英文說出環保行動！</p>
+        </div>
+        <button class="btn btn-blue" onclick="switchTab('u2')">進入 U2 關卡 →</button>
+      </div>
+
+      <div class="map-card">
+        <div>
+          <span class="unit-tag amber">第 15–21 週｜14 節</span>
+          <div class="big-ico">📖</div>
+          <h3>U3 繪本探索</h3>
+          <p>共讀互動英語繪本《<b>10 Things I Can Do To Help My World</b>》，支援慢速跟讀打卡與聽力小測驗！</p>
+        </div>
+        <button class="btn btn-amber" onclick="switchTab('u3')">進入 U3 關卡 →</button>
+      </div>
+
+      <div class="map-card">
+        <div>
+          <span class="unit-tag purple">總結性表現任務</span>
+          <div class="big-ico">🎨</div>
+          <h3>英文環保標語工坊</h3>
+          <p>仿照繪本句型，拼組或自創屬於你的雲山愛地球英文標語！可練習口說朗讀並下載高畫質 PNG 作品卡。</p>
+        </div>
+        <button class="btn btn-primary" style="background:var(--purple-main);" onclick="switchTab('u4')">開啟創作工坊 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 1: U1 資源分類 ================= -->
+  <section id="panel-u1" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <span class="unit-tag">U1｜第 1–7 週</span>
+          <h2>♻️ 資源分類：I can sort the garbage.</h2>
+        </div>
+        <div class="sub-switch">
+          <button id="u1-btn-learn" class="active" onclick="setU1Mode('learn')">📇 單字圖卡與句型</button>
+          <button id="u1-btn-game" onclick="setU1Mode('game')">🎮 分類大作戰遊戲</button>
+        </div>
+      </div>
+
+      <!-- U1 Learn -->
+      <div id="u1-learn">
+        <div style="background:var(--green-soft); border-radius:16px; padding:14px 18px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:0.84rem; font-weight:800; color:var(--green-main);">💬 本單元核心對話句型（點擊聽發音）</div>
+            <div style="font-size:1.15rem; font-weight:900; color:var(--green-deep); margin-top:4px;">
+              Q: What can you do? &nbsp;&nbsp;|&nbsp;&nbsp; A: I can sort the garbage.
+            </div>
+            <div class="zh-hint" style="font-size:0.88rem; color:var(--muted); margin-top:2px;">問：你可以做什麼？｜答：我會做垃圾分類。</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="speak('What can you do? I can sort the garbage.')">🔊 朗讀核心對話</button>
+        </div>
+
+        <p style="margin:0 0 12px; color:var(--muted); font-size:0.92rem;">👆 點擊任一張單字圖卡即可聽到標準英語發音與例句，熟練後切換到上方「分類大作戰遊戲」挑戰！</p>
+        <div class="vocab-grid" id="u1VocabGrid"></div>
+      </div>
+
+      <!-- U1 Game -->
+      <div id="u1-game" style="display:none;">
+        <div class="game-arena">
+          <div class="game-hud">
+            <div class="hud-stat">進度：<span id="u1Progress">1 / 10</span></div>
+            <div class="hud-stat">答對：<span id="u1Correct">0</span> 題</div>
+            <div class="hud-stat">連擊 Combo：<span id="u1Combo">0</span> 🔥</div>
+            <button class="btn btn-outline btn-sm" onclick="startU1Game()">🔄 重新開始</button>
+          </div>
+
+          <div class="item-stage">
+            <div style="font-size:0.9rem; color:var(--muted); font-weight:700; margin-bottom:10px;">
+              請把這個雲山農場的物品<b>點擊</b>或<b>拖曳</b>到正確的英文分類箱！（答對 8 題以上即獲徽章）
+            </div>
+            <div id="u1DragItem" class="drag-item" draggable="true" ondragstart="event.dataTransfer.setData('text/plain', 'u1item')">
+              <span class="big-e" id="u1ItemEmoji">📰</span>
+              <span class="item-label" id="u1ItemName">newspaper</span>
+              <span class="item-zh zh-hint" id="u1ItemZh">舊報紙</span>
+            </div>
+            <div style="margin-top:12px;">
+              <button class="btn btn-blue btn-sm" onclick="speakCurrentU1Item()">🔊 再聽一次物品發音</button>
+            </div>
+          </div>
+
+          <div class="bins-grid" id="u1BinsGrid"></div>
+          <div class="feedback-banner" id="u1Feedback">準備好了嗎？選擇下方的分類箱吧！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 2: U2 3R 環保行動 ================= -->
+  <section id="panel-u2" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <span class="unit-tag blue">U2｜第 8–14 週</span>
+          <h2>🌱 環保行動：Reuse, Reduce, Recycle</h2>
+        </div>
+        <div class="sub-switch">
+          <button id="u2-btn-learn" class="active" onclick="setU2Mode('learn')">💡 認識 3R 單字</button>
+          <button id="u2-btn-game" onclick="setU2Mode('game')">⚡ 雲山 3R 救援挑戰</button>
+        </div>
+      </div>
+
+      <!-- U2 Learn -->
+      <div id="u2-learn">
+        <p style="margin:0 0 14px; color:var(--muted); font-size:0.95rem;">👆 點擊每一張 3R 卡片聽發音與環保行動例句！想想看，面對各種資源回收物，該如何運用 3R 呢？</p>
+        <div class="r3-grid">
+          <div class="r3-card reduce" onclick="speak('Reduce! Use less! I can reduce plastic bags.')">
+            <div style="font-size:2.4rem;">📉</div>
+            <h3>Reduce</h3>
+            <div class="r3-sub zh-hint">減量（少用一點・Use less!）</div>
+            <div class="r3-ex">
+              <b>例句：</b>I can <u>reduce</u> plastic bags.<br>
+              <span class="zh-hint">行動：自備水壺、購物袋，減少使用免洗餐具與塑膠袋。</span>
+            </div>
+            <div style="margin-top:10px; font-size:0.82rem; font-weight:800;">🔊 點擊聽發音</div>
+          </div>
+
+          <div class="r3-card reuse" onclick="speak('Reuse! Use again! I can reuse the bottle and shopping bag.')">
+            <div style="font-size:2.4rem;">🔁</div>
+            <h3>Reuse</h3>
+            <div class="r3-sub zh-hint">再利用（重複使用・Use again!）</div>
+            <div class="r3-ex">
+              <b>例句：</b>I can <u>reuse</u> the bottle.<br>
+              <span class="zh-hint">行動：空瓶改做筆筒、用雙面紙、回收包裝做成創意美勞！</span>
+            </div>
+            <div style="margin-top:10px; font-size:0.82rem; font-weight:800;">🔊 點擊聽發音</div>
+          </div>
+
+          <div class="r3-card recycle" onclick="speak('Recycle! Make something new! I can recycle paper, cans, and glass.')">
+            <div style="font-size:2.4rem;">♻️</div>
+            <h3>Recycle</h3>
+            <div class="r3-sub zh-hint">回收再生（分類回收・Make new!）</div>
+            <div class="r3-ex">
+              <b>例句：</b>I can <u>recycle</u> paper and cans.<br>
+              <span class="zh-hint">行動：將紙類、鐵鋁罐、玻璃與塑膠洗淨分類交給回收車。</span>
+            </div>
+            <div style="margin-top:10px; font-size:0.82rem; font-weight:800;">🔊 點擊聽發音</div>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn btn-blue" onclick="setU2Mode('game')">⚡ 我學會 3R 了，開始救援挑戰！</button>
+        </div>
+      </div>
+
+      <!-- U2 Game -->
+      <div id="u2-game" style="display:none;">
+        <div class="game-hud">
+          <div class="hud-stat">情境題號：<span id="u2Progress">1 / 8</span></div>
+          <div class="hud-stat">救援成功：<span id="u2Correct">0</span> 題</div>
+          <button class="btn btn-outline btn-sm" onclick="startU2Game()">🔄 重新挑戰</button>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-emoji" id="u2Emoji">🛍️</div>
+          <div class="scenario-zh" id="u2ScenZh">去超市買東西時，自己帶環保袋，不拿新的塑膠袋！</div>
+          <div class="scenario-en" id="u2ScenEn">Bring my own bag and use fewer plastic bags!</div>
+          <button class="btn btn-outline btn-sm" style="margin-bottom:16px;" onclick="speakCurrentU2()">🔊 聽英文情境提示</button>
+
+          <div class="r3-choice-row">
+            <button class="r3-choice-btn" onclick="answerU2('Reduce')">
+              <span style="font-size:1.8rem;">📉</span>
+              <span class="big-word" style="color:var(--amber-main);">Reduce</span>
+              <span class="sub-word zh-hint">減量</span>
+            </button>
+            <button class="r3-choice-btn" onclick="answerU2('Reuse')">
+              <span style="font-size:1.8rem;">🔁</span>
+              <span class="big-word" style="color:var(--blue-main);">Reuse</span>
+              <span class="sub-word zh-hint">再利用</span>
+            </button>
+            <button class="r3-choice-btn" onclick="answerU2('Recycle')">
+              <span style="font-size:1.8rem;">♻️</span>
+              <span class="big-word" style="color:var(--green-main);">Recycle</span>
+              <span class="sub-word zh-hint">回收再生</span>
+            </button>
+          </div>
+
+          <div class="feedback-banner" id="u2Feedback">這屬於哪一個 R 環保行動呢？點擊上方卡片作答！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 3: U3 繪本探索 ================= -->
+  <section id="panel-u3" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <span class="unit-tag amber">U3｜第 15–21 週</span>
+          <h2>📖 繪本探索：《10 Things I Can Do To Help My World》</h2>
+        </div>
+        <div class="sub-switch">
+          <button id="u3-btn-read" class="active" onclick="setU3Mode('read')">📚 互動朗讀繪本</button>
+          <button id="u3-btn-quiz" onclick="setU3Mode('quiz')">🎧 聽力理解測驗</button>
+        </div>
+      </div>
+
+      <!-- U3 Book Reader -->
+      <div id="u3-read">
+        <div class="book-stage">
+          <div class="book-illus" id="bookIllusBg" style="background:#e3f3fa;">
+            <span class="book-page-num" id="bookPageTag">Thing 1 / 10</span>
+            <div class="book-art" id="bookArt">💡</div>
+            <div style="margin-top:10px; font-weight:800; color:var(--green-deep);" id="bookBadgeMini">愛地球行動 #1</div>
+          </div>
+
+          <div>
+            <p class="book-text-en" id="bookEn">I remember to <span class="hl">turn off the light</span> when I leave the room.</p>
+            <p class="book-text-zh zh-hint" id="bookZh">離開房間時，我記得關燈。</p>
+            <div class="book-tip" id="bookTip">🌿 雲山小知識：隨手關燈可以節約能源、減少發電產生的碳排放！</div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <button class="btn btn-primary" onclick="speakBookPage(false)">🔊 正常朗讀</button>
+              <button class="btn btn-blue" onclick="speakBookPage(true)">🐢 慢速跟讀</button>
+              <button class="btn btn-amber" id="btnCheckRead" onclick="markBookRead()">✅ 我會唸這頁了！</button>
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted); font-weight:700;">
+              朗讀打卡進度：<span id="readCountText" style="color:var(--green-main);">0 / 10</span> 頁（完成 5 頁以上即可獲得「繪本朗讀家」徽章！）
+            </div>
+          </div>
+        </div>
+
+        <div class="book-nav">
+          <button class="btn btn-outline" onclick="changeBookPage(-1)">⬅️ 上一頁</button>
+          <div class="dots-row" id="bookDots"></div>
+          <button class="btn btn-outline" onclick="changeBookPage(1)">下一頁 ➡️</button>
+        </div>
+      </div>
+
+      <!-- U3 Listening Quiz -->
+      <div id="u3-quiz" style="display:none;">
+        <div class="game-hud">
+          <div class="hud-stat">聽力題號：<span id="u3QProg">1 / 5</span></div>
+          <div class="hud-stat">答對題數：<span id="u3QScore">0</span> 題</div>
+          <button class="btn btn-outline btn-sm" onclick="startU3Quiz()">🔄 重新出題</button>
+        </div>
+        <div style="text-align:center; padding:18px; background:#f8fcf9; border-radius:18px; border:2px dashed #b9d9c4;">
+          <div style="font-size:1.05rem; font-weight:800; color:var(--green-deep); margin-bottom:12px;">
+            🎧 請先點擊播放語音，聽一聽繪本句子，選出對應的愛地球行動！
+          </div>
+          <button class="btn btn-amber" onclick="speakU3Quiz()" style="font-size:1.05rem; padding:12px 24px;">🔊 播放英文句子</button>
+          <div class="quiz-options" id="u3QuizOpts"></div>
+          <div class="feedback-banner" id="u3QuizFeedback">點擊上方按鈕聽句子後作答！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL 4: 總結性表現任務・標語工坊 ================= -->
+  <section id="panel-u4" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <span class="unit-tag purple">總結性表現任務｜口說發表＋英文標語</span>
+          <h2>🎨 我的雲山環保行動：英語標語海報工坊</h2>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="speakMySlogan()">🔊 朗讀我的英文標語</button>
+      </div>
+
+      <div class="studio-grid">
+        <div>
+          <div class="form-group">
+            <label>1️⃣ 學生姓名／班級（會印在海報右下角）</label>
+            <input id="stuName" type="text" value="五年甲班 環保小英雄" oninput="renderPoster()" placeholder="例如：501 王小明 / Amy" />
+          </div>
+
+          <div class="form-group">
+            <label>2️⃣ 仿照繪本句型：選擇開頭句型</label>
+            <div class="chip-row" id="starterChips"></div>
+          </div>
+
+          <div class="form-group">
+            <label>3️⃣ 挑選或自由編輯你的雲山環保行動（英文）</label>
+            <div class="chip-row" id="actionChips" style="margin-bottom:8px;"></div>
+            <input id="sloganEn" type="text" value="I can sort the garbage and reduce plastic!" oninput="renderPoster()" />
+          </div>
+
+          <div class="form-group">
+            <label>4️⃣ 中文承諾小標語（選填）</label>
+            <input id="sloganZh" type="text" value="我會做好資源分類並減少使用塑膠，守護美麗雲山！" oninput="renderPoster()" />
+          </div>
+
+          <div class="form-group">
+            <label>5️⃣ 挑選海報主題風格與徽章貼圖</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <select id="posterTheme" onchange="renderPoster()">
+                <option value="forest">🌲 雲山森林綠</option>
+                <option value="ocean">🌊 海洋晴空藍</option>
+                <option value="sunny">☀️ 陽光暖橘黃</option>
+              </select>
+              <select id="posterIcon" onchange="renderPoster()">
+                <option value="🌍">🌍 微笑地球</option>
+                <option value="♻️">♻️ 3R 循環標誌</option>
+                <option value="🐢">🐢 守護海龜</option>
+                <option value="🐦">🐦 雲山小鳥</option>
+                <option value="🌳">🌳 雲山大樹</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+            <button class="btn btn-blue" onclick="speakMySlogan()">🔊 練習上台口說朗讀</button>
+            <button class="btn btn-primary" onclick="downloadPoster()">💾 下載海報圖檔並領取徽章！</button>
+          </div>
+        </div>
+
+        <div class="poster-preview-wrap">
+          <div style="font-size:0.88rem; font-weight:800; color:var(--muted); margin-bottom:8px;">✨ 即時預覽（1200×900 高解析海報卡）</div>
+          <canvas id="posterCanvas" width="1200" height="900"></canvas>
+          <div style="margin-top:10px; font-size:0.85rem; color:var(--muted);">
+            💡 上台口說小提示：<i>"Hello everyone! My name is ___. To help Yunshan Farm, [念出你的英文標語]. Thank you!"</i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast">🎉 恭喜解鎖新徽章！</div>
+
+<script>
+// =========================================================================
+// State & Audio (Web Speech API + Web Audio API Synth SFX)
+// =========================================================================
+const state = {
+  score: 0,
+  slowSpeech: false,
+  showZh: true,
+  sfxOn: true,
+  badges: { u1: false, u2: false, u3: false, u4: false },
+  readPages: new Set()
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem("yunshan_eco_115_v1");
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    state.score = saved.score || 0;
+    state.badges = Object.assign(state.badges, saved.badges || {});
+    state.readPages = new Set(saved.readPages || []);
+  } catch (e) {}
+}
+function saveState() {
+  try {
+    localStorage.setItem("yunshan_eco_115_v1", JSON.stringify({
+      score: state.score,
+      badges: state.badges,
+      readPages: Array.from(state.readPages)
+    }));
+  } catch (e) {}
+  updatePassportUI();
+}
+function resetProgress() {
+  if (!confirm("確定要清除目前的積分與徽章，讓下一位同學重新挑戰嗎？")) return;
+  state.score = 0;
+  state.badges = { u1: false, u2: false, u3: false, u4: false };
+  state.readPages = new Set();
+  saveState();
+  renderBook();
+  showToast("🔄 已重設闖關進度，歡迎新挑戰者！");
+}
+
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sfxOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === "ok") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now); osc.stop(now + 0.39);
+    } else if (type === "err") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(160, now + 0.22);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now); osc.stop(now + 0.26);
+    } else if (type === "win") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(freq, now + i * 0.1);
+        g.gain.setValueAtTime(0.18, now + i * 0.1);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + i * 0.1); o.stop(now + i * 0.1 + 0.36);
+      });
+    }
+  } catch (e) {}
+}
+
+function speak(text, forceSlow = null) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    const useSlow = forceSlow !== null ? forceSlow : state.slowSpeech;
+    u.rate = useSlow ? 0.72 : 0.96;
+    u.pitch = 1.02;
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice = voices.find(v => v.lang === "en-US" && /Google|Microsoft|Natural|Samantha|Zira|Aria/i.test(v.name))
+                 || voices.find(v => v.lang.startsWith("en"));
+    if (enVoice) u.voice = enVoice;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+}
+
+function addScore(pts) {
+  state.score += pts;
+  saveState();
+}
+
+function earnBadge(key, label) {
+  if (!state.badges[key]) {
+    state.badges[key] = true;
+    playTone("win");
+    showToast(`🏅 恭喜獲得徽章：${label}！`);
+    saveState();
+  }
+}
+
+function updatePassportUI() {
+  document.getElementById("totalScore").textContent = state.score;
+  let cnt = 0;
+  ["u1", "u2", "u3", "u4"].forEach(k => {
+    const earned = !!state.badges[k];
+    if (earned) cnt++;
+    document.getElementById("badge-" + k).classList.toggle("earned", earned);
+    document.getElementById("tab-" + k).classList.toggle("completed", earned);
+  });
+  document.getElementById("badgeCount").textContent = cnt;
+}
+
+// Header Toggles
+function toggleSpeed() {
+  state.slowSpeech = !state.slowSpeech;
+  const btn = document.getElementById("btnSpeed");
+  btn.textContent = state.slowSpeech ? "🐢 語速：慢速 0.75x" : "🐢 語速：標準 1.0x";
+  btn.classList.toggle("active", state.slowSpeech);
+}
+function toggleZh() {
+  state.showZh = !state.showZh;
+  const btn = document.getElementById("btnZh");
+  btn.textContent = state.showZh ? "🇹🇼 中文提示：開" : "🇹🇼 中文提示：關";
+  btn.classList.toggle("active", state.showZh);
+  document.querySelectorAll(".zh-hint").forEach(el => el.classList.toggle("hidden", !state.showZh));
+}
+function toggleSfx() {
+  state.sfxOn = !state.sfxOn;
+  const btn = document.getElementById("btnSfx");
+  btn.textContent = state.sfxOn ? "🔔 音效：開" : "🔕 音效：關";
+  btn.classList.toggle("active", state.sfxOn);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("panel-" + tab).classList.add("active");
+  document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add("active");
+  if (tab === "u4") renderPoster();
+}
+
+// =========================================================================
+// U1 DATA & LOGIC: 資源分類 (7 core vocabulary words + sorting game)
+// =========================================================================
+const u1Vocab = [
+  { key: "paper",         en: "paper",         zh: "紙類",     emoji: "📄", sent: "I can sort the paper." },
+  { key: "can",           en: "can",           zh: "鋁罐／鐵罐", emoji: "🥫", sent: "I can sort the can." },
+  { key: "plastic",       en: "plastic",       zh: "塑膠",     emoji: "🛍️", sent: "I can sort the plastic." },
+  { key: "bottle",        en: "bottle",        zh: "瓶子",     emoji: "🧴", sent: "I can sort the bottle." },
+  { key: "glass",         en: "glass",         zh: "玻璃",     emoji: "🫙", sent: "I can sort the glass." },
+  { key: "metal",         en: "metal",         zh: "金屬",     emoji: "🔩", sent: "I can sort the metal." },
+  { key: "kitchen waste", en: "kitchen waste", zh: "廚餘",     emoji: "🍌", sent: "I can sort the kitchen waste." },
+];
+
+const u1GamePool = [
+  { emoji: "📰", name: "old newspaper",  zh: "舊報紙",     bin: "paper" },
+  { emoji: "📦", name: "paper box",      zh: "紙箱",       bin: "paper" },
+  { emoji: "🥤", name: "soda can",       zh: "汽水鋁罐",   bin: "can" },
+  { emoji: "🥫", name: "tuna can",       zh: "鮪魚罐頭",   bin: "can" },
+  { emoji: "🛍️", name: "plastic bag",    zh: "塑膠袋",     bin: "plastic" },
+  { emoji: "🥡", name: "plastic cup",    zh: "塑膠飲料杯", bin: "plastic" },
+  { emoji: "🧴", name: "water bottle",   zh: "寶特瓶",     bin: "bottle" },
+  { emoji: "🍼", name: "milk bottle",    zh: "牛奶空瓶",   bin: "bottle" },
+  { emoji: "🫙", name: "glass jar",      zh: "果醬玻璃罐", bin: "glass" },
+  { emoji: "🍷", name: "glass cup",      zh: "破掉玻璃杯", bin: "glass" },
+  { emoji: "🥄", name: "metal spoon",    zh: "舊鐵湯匙",   bin: "metal" },
+  { emoji: "🔑", name: "old metal key",  zh: "廢棄金屬鑰匙", bin: "metal" },
+  { emoji: "🍌", name: "banana peel",    zh: "香蕉皮",     bin: "kitchen waste" },
+  { emoji: "🍎", name: "apple core",     zh: "蘋果核",     bin: "kitchen waste" },
+];
+
+function renderU1Vocab() {
+  const grid = document.getElementById("u1VocabGrid");
+  grid.innerHTML = u1Vocab.map((v, idx) => `
+    <div class="vocab-card" id="vcard-${idx}" onclick="playVocab(${idx})">
+      <span class="vocab-emoji">${v.emoji}</span>
+      <div class="vocab-en">${v.en}</div>
+      <div class="vocab-zh zh-hint ${state.showZh ? '' : 'hidden'}">${v.zh}</div>
+      <div class="vocab-sent">${v.sent}</div>
+      <button class="btn btn-outline btn-sm">🔊 聽發音與例句</button>
+    </div>
+  `).join("");
+}
+
+function playVocab(idx) {
+  const v = u1Vocab[idx];
+  document.querySelectorAll(".vocab-card").forEach(c => c.classList.remove("speaking"));
+  const card = document.getElementById("vcard-" + idx);
+  card.classList.add("speaking");
+  speak(`${v.en}. ${v.sent}`);
+  setTimeout(() => card.classList.remove("speaking"), 1600);
+}
+
+function setU1Mode(mode) {
+  document.getElementById("u1-learn").style.display = mode === "learn" ? "block" : "none";
+  document.getElementById("u1-game").style.display = mode === "game" ? "block" : "none";
+  document.getElementById("u1-btn-learn").classList.toggle("active", mode === "learn");
+  document.getElementById("u1-btn-game").classList.toggle("active", mode === "game");
+  if (mode === "game" && u1Queue.length === 0) startU1Game();
+}
+
+let u1Queue = [], u1Idx = 0, u1Correct = 0, u1Combo = 0, u1Locked = false;
+
+function renderU1Bins() {
+  const grid = document.getElementById("u1BinsGrid");
+  grid.innerHTML = u1Vocab.map(v => `
+    <button class="bin-btn"
+      onclick="checkU1Bin('${v.key}')"
+      ondragover="event.preventDefault(); this.classList.add('drag-over');"
+      ondragleave="this.classList.remove('drag-over');"
+      ondrop="event.preventDefault(); this.classList.remove('drag-over'); checkU1Bin('${v.key}');">
+      <span class="bin-ico">${v.emoji}</span>
+      <span class="bin-en">${v.en}</span>
+      <span class="bin-zh zh-hint ${state.showZh ? '' : 'hidden'}">${v.zh}</span>
+    </button>
+  `).join("");
+}
+
+function startU1Game() {
+  const shuffled = [...u1GamePool].sort(() => Math.random() - 0.5);
+  u1Queue = shuffled.slice(0, 10);
+  u1Idx = 0; u1Correct = 0; u1Combo = 0; u1Locked = false;
+  renderU1Bins();
+  showU1Item();
+  setFeedback("u1Feedback", "", "請把雲山農場的物品分到正確的英文分類箱！");
+}
+
+function showU1Item() {
+  if (u1Idx >= u1Queue.length) {
+    const passed = u1Correct >= 8;
+    document.getElementById("u1ItemEmoji").textContent = passed ? "🏆" : "💪";
+    document.getElementById("u1ItemName").textContent = passed ? "Mission Complete!" : "Nice Try!";
+    document.getElementById("u1ItemZh").textContent = `共答對 ${u1Correct} / ${u1Queue.length} 題`;
+    if (passed) {
+      earnBadge("u1", "U1 分類小達人");
+      speak("Awesome job! You can sort the garbage very well!");
+      setFeedback("u1Feedback", "ok", `🎉 太棒了！你答對 ${u1Correct} 題，成功守護雲山清潔並獲得「分類小達人」徽章！`);
+    } else {
+      setFeedback("u1Feedback", "err", `完成挑戰！答對 ${u1Correct} / 10 題，答對 8 題以上就能獲得徽章，再試一次吧！`);
+    }
+    return;
+  }
+  const cur = u1Queue[u1Idx];
+  document.getElementById("u1Progress").textContent = `${u1Idx + 1} / ${u1Queue.length}`;
+  document.getElementById("u1Correct").textContent = u1Correct;
+  document.getElementById("u1Combo").textContent = u1Combo;
+  document.getElementById("u1ItemEmoji").textContent = cur.emoji;
+  document.getElementById("u1ItemName").textContent = cur.name;
+  document.getElementById("u1ItemZh").textContent = cur.zh;
+  document.getElementById("u1ItemZh").classList.toggle("hidden", !state.showZh);
+  speak(cur.name);
+}
+
+function speakCurrentU1Item() {
+  if (u1Idx < u1Queue.length) speak(u1Queue[u1Idx].name);
+}
+
+function checkU1Bin(chosenKey) {
+  if (u1Locked || u1Idx >= u1Queue.length) return;
+  const cur = u1Queue[u1Idx];
+  if (chosenKey === cur.bin) {
+    u1Locked = true;
+    u1Correct++;
+    u1Combo++;
+    addScore(10 + u1Combo * 2);
+    playTone("ok");
+    speak(`Great! I can sort the ${cur.bin}.`);
+    setFeedback("u1Feedback", "ok", `✅ 答對了！${cur.name} 屬於「${cur.bin}」— I can sort the ${cur.bin}! (+${10 + u1Combo * 2} 分)`);
+    document.getElementById("u1Correct").textContent = u1Correct;
+    document.getElementById("u1Combo").textContent = u1Combo;
+    setTimeout(() => {
+      u1Idx++;
+      u1Locked = false;
+      showU1Item();
+    }, 1250);
+  } else {
+    u1Combo = 0;
+    playTone("err");
+    document.getElementById("u1Combo").textContent = 0;
+    setFeedback("u1Feedback", "err", `❌ 再想想看喔！提示：「${cur.name}（${cur.zh}）」應該放進哪一類呢？`);
+  }
+}
+
+function setFeedback(id, cls, msg) {
+  const el = document.getElementById(id);
+  el.className = "feedback-banner" + (cls ? " " + cls : "");
+  el.textContent = msg;
+}
+
+// =========================================================================
+// U2 DATA & LOGIC: 3R 環保行動 (Reuse, Reduce, Recycle)
+// =========================================================================
+const u2Scenarios = [
+  { emoji: "🛍️", zh: "去買早餐或逛超市時，自備環保袋，不拿新的塑膠袋。", en: "Use fewer plastic bags when shopping.", ans: "Reduce", sent: "I can reduce plastic bags!" },
+  { emoji: "🖍️", zh: "把喝完洗乾淨的塑膠瓶剪開，裝飾成書桌上的可愛筆筒！", en: "Turn an empty bottle into a pencil holder.", ans: "Reuse", sent: "I can reuse the bottle!" },
+  { emoji: "📰", zh: "把看完的舊報紙和紙箱疊整齊，交給資源回收車處理。", en: "Put old newspapers and boxes into the paper bin.", ans: "Recycle", sent: "I can recycle the paper!" },
+  { emoji: "🥤", zh: "出門去雲山農場玩時自備水壺，少買一次性手搖飲料杯。", en: "Bring my own water bottle to use less plastic.", ans: "Reduce", sent: "I can reduce plastic cups!" },
+  { emoji: "🎨", zh: "把洗乾淨的零食包裝紙拿來做對稱剪紙美勞作品！", en: "Make art from clean snack wrappers again.", ans: "Reuse", sent: "I can reuse plastic wrappers!" },
+  { emoji: "🥫", zh: "把喝完的汽水鋁罐和果醬玻璃瓶清洗後分類回收，再製成新產品。", en: "Sort aluminum cans and glass jars for recycling.", ans: "Recycle", sent: "I can recycle cans and glass!" },
+  { emoji: "💡", zh: "離開教室或房間時隨手關燈、關冷氣，減少浪費電力。", en: "Turn off the lights to use less electricity.", ans: "Reduce", sent: "I can reduce energy waste!" },
+  { emoji: "📄", zh: "計算數學或畫草稿時，把影印紙的空白背面也拿來使用！", en: "Use both sides of the paper again.", ans: "Reuse", sent: "I can reuse the paper!" },
+];
+
+let u2Idx = 0, u2Correct = 0, u2Locked = false, u2Order = [];
+
+function setU2Mode(mode) {
+  document.getElementById("u2-learn").style.display = mode === "learn" ? "block" : "none";
+  document.getElementById("u2-game").style.display = mode === "game" ? "block" : "none";
+  document.getElementById("u2-btn-learn").classList.toggle("active", mode === "learn");
+  document.getElementById("u2-btn-game").classList.toggle("active", mode === "game");
+  if (mode === "game" && u2Order.length === 0) startU2Game();
+}
+
+function startU2Game() {
+  u2Order = [...u2Scenarios].sort(() => Math.random() - 0.5);
+  u2Idx = 0; u2Correct = 0; u2Locked = false;
+  showU2Question();
+  setFeedback("u2Feedback", "", "判斷雲山生活情境屬於 Reduce、Reuse 還是 Recycle 吧！");
+}
+
+function showU2Question() {
+  if (u2Idx >= u2Order.length) {
+    const passed = u2Correct >= 6;
+    document.getElementById("u2Emoji").textContent = passed ? "🌟" : "🌱";
+    document.getElementById("u2ScenZh").textContent = passed ? "雲山 3R 救援任務大成功！" : "挑戰完成！再複習一下 3R 吧！";
+    document.getElementById("u2ScenEn").textContent = `You got ${u2Correct} / ${u2Order.length} right!`;
+    if (passed) {
+      earnBadge("u2", "U2 3R 行動王");
+      speak("Wonderful! You are a 3R Eco Hero!");
+      setFeedback("u2Feedback", "ok", `🎉 恭喜答對 ${u2Correct} / 8 題！成功解鎖「3R 行動王」徽章！`);
+    } else {
+      setFeedback("u2Feedback", "err", `答對 ${u2Correct} / 8 題，達 6 題即可獲得徽章，點「重新挑戰」再試一次！`);
+    }
+    return;
+  }
+  const q = u2Order[u2Idx];
+  document.getElementById("u2Progress").textContent = `${u2Idx + 1} / ${u2Order.length}`;
+  document.getElementById("u2Correct").textContent = u2Correct;
+  document.getElementById("u2Emoji").textContent = q.emoji;
+  document.getElementById("u2ScenZh").textContent = q.zh;
+  document.getElementById("u2ScenEn").textContent = q.en;
+}
+
+function speakCurrentU2() {
+  if (u2Idx < u2Order.length) speak(u2Order[u2Idx].en);
+}
+
+function answerU2(choice) {
+  if (u2Locked || u2Idx >= u2Order.length) return;
+  const q = u2Order[u2Idx];
+  if (choice === q.ans) {
+    u2Locked = true;
+    u2Correct++;
+    addScore(15);
+    playTone("ok");
+    speak(`${q.ans}! ${q.sent}`);
+    setFeedback("u2Feedback", "ok", `✅ 太棒了！答案就是 ${q.ans}！大聲唸出來：「${q.sent}」(+15 分)`);
+    document.getElementById("u2Correct").textContent = u2Correct;
+    setTimeout(() => {
+      u2Idx++;
+      u2Locked = false;
+      showU2Question();
+    }, 1600);
+  } else {
+    playTone("err");
+    const hint = q.ans === "Reduce" ? "「減少使用」" : (q.ans === "Reuse" ? "「重複再使用」" : "「分類回收再製」");
+    setFeedback("u2Feedback", "err", `❌ 差一點點！這個情境的關鍵是 ${hint}，再選一次喔！`);
+  }
+}
+
+// =========================================================================
+// U3 DATA & LOGIC: 繪本《10 Things I Can Do To Help My World》
+// =========================================================================
+const bookPages = [
+  { art: "💡", bg: "#fef9c3", en: "I remember to turn off the light when I leave the room.", hl: "turn off the light", zh: "離開房間時，我記得關燈。", tip: "🌿 隨手關燈省電，就是最簡單的 Reduce 減碳行動！" },
+  { art: "🚰", bg: "#e0f2fe", en: "I try to turn off the tap when I brush my teeth.", hl: "turn off the tap", zh: "刷牙的時候，我會試著關掉水龍頭。", tip: "💧 每次刷牙關水龍頭，一年可以省下好多桶乾淨的水喔！" },
+  { art: "🗑️", bg: "#dcfce7", en: "I always throw my trash away.", hl: "throw my trash away", zh: "我總是把垃圾丟進垃圾桶，不亂丟。", tip: "🏞️ 在雲山農場和校園裡，垃圾不落地讓小動物更安全！" },
+  { art: "🐦", bg: "#fce7f3", en: "I will feed the birds in winter.", hl: "feed the birds", zh: "在冬天時，我會照顧並愛護小鳥。", tip: "🕊️ 友善對待大自然裡的鳥類與生命，守護家鄉生態多樣性！" },
+  { art: "📄", bg: "#f3e8ff", en: "I use both sides of the paper.", hl: "use both sides of the paper", zh: "我會使用紙張的雙面來書寫和畫畫。", tip: "🌳 珍惜紙張就是保護大樹，也是 Reuse 的好示範！" },
+  { art: "🔌", bg: "#ffedd5", en: "I remind my parents to unplug the TV.", hl: "unplug the TV", zh: "我會提醒爸媽不用電視時拔掉插頭。", tip: "⚡ 減少待機耗電，還可以邀請全家人一起加入節能行動！" },
+  { art: "🤖", bg: "#e0e7ff", en: "I enjoy making toys from things around the house.", hl: "making toys", zh: "我喜歡利用家裡的回收物品製作玩具和作品。", tip: "🎨 就像我們班用廢棄紙箱和包裝紙做海洋立體盒與剪紙美勞一樣！" },
+  { art: "🚶", bg: "#d1fae5", en: "I like to walk to school.", hl: "walk to school", zh: "我喜歡走路去上學。", tip: "👟 走路或騎單車不僅身體更健康，也能減少汽車廢氣喔！" },
+  { art: "🌱", bg: "#ecfccb", en: "I can plant seeds and help them grow.", hl: "plant seeds", zh: "我可以種下種子，並照顧植物長大。", tip: "🌿 植物能吸收二氧化碳、釋放新鮮氧氣，讓雲山綠意盎然！" },
+  { art: "♻️", bg: "#cffafe", en: "I help sort the recycling.", hl: "sort the recycling", zh: "我會幫忙把可回收資源分類整理。", tip: "🌍 搭配 U1 學過的 paper、plastic、can、glass，天天實踐資源分類！" },
+];
+
+let curBookIdx = 0;
+
+function setU3Mode(mode) {
+  document.getElementById("u3-read").style.display = mode === "read" ? "block" : "none";
+  document.getElementById("u3-quiz").style.display = mode === "quiz" ? "block" : "none";
+  document.getElementById("u3-btn-read").classList.toggle("active", mode === "read");
+  document.getElementById("u3-btn-quiz").classList.toggle("active", mode === "quiz");
+  if (mode === "quiz" && u3QuizList.length === 0) startU3Quiz();
+}
+
+function renderBook() {
+  const p = bookPages[curBookIdx];
+  document.getElementById("bookIllusBg").style.background = p.bg;
+  document.getElementById("bookPageTag").textContent = `Thing ${curBookIdx + 1} / 10`;
+  document.getElementById("bookArt").textContent = p.art;
+  document.getElementById("bookBadgeMini").textContent = `愛地球行動 #${curBookIdx + 1}`;
+  document.getElementById("bookEn").innerHTML = p.en.replace(p.hl, `<span class="hl">${p.hl}</span>`);
+  const zhEl = document.getElementById("bookZh");
+  zhEl.textContent = p.zh;
+  zhEl.classList.toggle("hidden", !state.showZh);
+  document.getElementById("bookTip").textContent = p.tip;
+
+  const isRead = state.readPages.has(curBookIdx);
+  const btn = document.getElementById("btnCheckRead");
+  btn.textContent = isRead ? "🌟 本頁已完成朗讀打卡" : "✅ 我會唸這頁了！";
+  btn.style.background = isRead ? "#2d7a4f" : "";
+
+  document.getElementById("readCountText").textContent = `${state.readPages.size} / 10`;
+
+  const dots = document.getElementById("bookDots");
+  dots.innerHTML = bookPages.map((_, i) => `
+    <button class="page-dot ${i === curBookIdx ? 'active' : ''} ${state.readPages.has(i) ? 'read' : ''}" onclick="goBookPage(${i})">${i + 1}</button>
+  `).join("");
+}
+
+function changeBookPage(delta) {
+  curBookIdx = (curBookIdx + delta + bookPages.length) % bookPages.length;
+  renderBook();
+}
+function goBookPage(i) { curBookIdx = i; renderBook(); }
+function speakBookPage(slow) { speak(bookPages[curBookIdx].en, slow); }
+function markBookRead() {
+  if (!state.readPages.has(curBookIdx)) {
+    state.readPages.add(curBookIdx);
+    addScore(10);
+    playTone("ok");
+    if (state.readPages.size >= 5) {
+      earnBadge("u3", "U3 繪本朗讀家");
+    } else {
+      showToast(`📖 第 ${curBookIdx + 1} 頁朗讀打卡成功！(+10 分)`);
+    }
+    saveState();
+  }
+  renderBook();
+}
+
+// U3 Listening Quiz
+let u3QuizList = [], u3QIdx = 0, u3QScore = 0, u3QLocked = false;
+function startU3Quiz() {
+  u3QuizList = [...bookPages].sort(() => Math.random() - 0.5).slice(0, 5);
+  u3QIdx = 0; u3QScore = 0; u3QLocked = false;
+  showU3QuizQ();
+}
+function showU3QuizQ() {
+  if (u3QIdx >= u3QuizList.length) {
+    document.getElementById("u3QuizOpts").innerHTML = "";
+    setFeedback("u3QuizFeedback", "ok", `🎉 聽力測驗完成！共答對 ${u3QScore} / 5 題！`);
+    if (u3QScore >= 4) earnBadge("u3", "U3 繪本朗讀家");
+    return;
+  }
+  document.getElementById("u3QProg").textContent = `${u3QIdx + 1} / ${u3QuizList.length}`;
+  document.getElementById("u3QScore").textContent = u3QScore;
+  const target = u3QuizList[u3QIdx];
+  const distractors = bookPages.filter(p => p.en !== target.en).sort(() => Math.random() - 0.5).slice(0, 3);
+  const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+  document.getElementById("u3QuizOpts").innerHTML = opts.map((o, idx) => `
+    <button class="quiz-opt" onclick="checkU3Quiz(${o.en === target.en})">
+      <span style="font-size:2.1rem;">${o.art}</span>
+      <span>
+        <div style="color:var(--green-deep);">${o.zh}</div>
+        <div style="font-size:0.82rem; color:var(--muted); font-weight:600;">${o.hl}</div>
+      </span>
+    </button>
+  `).join("");
+  setFeedback("u3QuizFeedback", "", "點擊「播放英文句子」，選出聽到的愛地球行動！");
+  speakU3Quiz();
+}
+function speakU3Quiz() {
+  if (u3QIdx < u3QuizList.length) speak(u3QuizList[u3QIdx].en);
+}
+function checkU3Quiz(isCorrect) {
+  if (u3QLocked) return;
+  if (isCorrect) {
+    u3QLocked = true;
+    u3QScore++;
+    addScore(15);
+    playTone("ok");
+    document.getElementById("u3QScore").textContent = u3QScore;
+    setFeedback("u3QuizFeedback", "ok", `✅ 聽力一級棒！「${u3QuizList[u3QIdx].en}」(+15 分)`);
+    setTimeout(() => { u3QIdx++; u3QLocked = false; showU3QuizQ(); }, 1300);
+  } else {
+    playTone("err");
+    setFeedback("u3QuizFeedback", "err", "❌ 再按一次「播放英文句子」仔細聽關鍵字喔！");
+  }
+}
+
+// =========================================================================
+// U4: 總結性表現任務 — 雲山環保英文標語工坊 (Canvas High-Res PNG Export)
+// =========================================================================
+const starters = ["I can", "I remember to", "I always", "I like to", "Let's"];
+const actions = [
+  { en: "sort the garbage.", zh: "做好資源垃圾分類，守護雲山環境！" },
+  { en: "reduce plastic bags.", zh: "減少使用塑膠袋，出門自備環保袋！" },
+  { en: "reuse plastic bottles.", zh: "重複利用寶特瓶，把垃圾變寶物！" },
+  { en: "recycle paper, cans, and glass.", zh: "確實回收紙類、鋁罐和玻璃！" },
+  { en: "turn off the light when I leave.", zh: "離開房間隨手關燈，一起節能愛地球！" },
+  { en: "use both sides of the paper.", zh: "使用紙張的雙面，珍惜每一棵大樹！" },
+  { en: "keep Yunshan Farm clean and green!", zh: "讓永康雲山農場永遠乾淨又美麗！" }
+];
+let selStarter = "I can";
+
+function initStudio() {
+  document.getElementById("starterChips").innerHTML = starters.map(s => `
+    <button class="chip ${s === selStarter ? 'active' : ''}" onclick="pickStarter('${s.replace(/'/g, "\\'")}', this)">${s} ...</button>
+  `).join("");
+  document.getElementById("actionChips").innerHTML = actions.map((a, i) => `
+    <button class="chip" onclick="pickAction(${i})">${a.en}</button>
+  `).join("");
+  renderPoster();
+}
+
+function pickStarter(s, el) {
+  selStarter = s;
+  document.querySelectorAll("#starterChips .chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  const cur = document.getElementById("sloganEn").value.trim();
+  const matched = starters.find(st => cur.startsWith(st + " "));
+  const rest = matched ? cur.slice(matched.length + 1) : cur;
+  document.getElementById("sloganEn").value = `${s} ${rest}`;
+  renderPoster();
+}
+
+function pickAction(i) {
+  const a = actions[i];
+  document.getElementById("sloganEn").value = `${selStarter} ${a.en}`;
+  document.getElementById("sloganZh").value = a.zh;
+  renderPoster();
+  speak(`${selStarter} ${a.en}`);
+}
+
+function speakMySlogan() {
+  const txt = document.getElementById("sloganEn").value.trim();
+  if (txt) speak(`To help my world and Yunshan Farm, ${txt}`);
+}
+
+function wrapCanvasText(ctx, text, maxW) {
+  const words = text.split(" ");
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? cur + " " + w : w;
+    if (ctx.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function fillRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function renderPoster() {
+  const canvas = document.getElementById("posterCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const theme = document.getElementById("posterTheme").value;
+  const icon = document.getElementById("posterIcon").value;
+  const name = document.getElementById("stuName").value.trim() || "復興國小五年級";
+  const enTxt = document.getElementById("sloganEn").value.trim() || "I can help my world!";
+  const zhTxt = document.getElementById("sloganZh").value.trim();
+
+  const themes = {
+    forest: { bg1: "#184e3b", bg2: "#2f855a", card: "#fafdf9", accent: "#e67e22", title: "#184e3b" },
+    ocean:  { bg1: "#164e63", bg2: "#2580a6", card: "#f5fbfe", accent: "#f59e0b", title: "#164e63" },
+    sunny:  { bg1: "#b45309", bg2: "#e67e22", card: "#fffdf7", accent: "#2d7a4f", title: "#92400e" }
+  }[theme];
+
+  // Outer gradient frame
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, themes.bg1);
+  grad.addColorStop(1, themes.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Decorative circles
+  ctx.fillStyle = "rgba(255,255,255,0.08)";
+  ctx.beginPath(); ctx.arc(110, 110, 140, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(W - 90, H - 90, 160, 0, Math.PI * 2); ctx.fill();
+
+  // Inner cream card
+  const pad = 48;
+  ctx.fillStyle = themes.card;
+  fillRoundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, 36);
+
+  // Top header pill
+  ctx.fillStyle = themes.accent;
+  fillRoundRect(ctx, W / 2 - 270, 90, 540, 56, 28);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 26px 'Microsoft JhengHei', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("ECO HEROES OF YUNSHAN・環保行動護雲山", W / 2, 118);
+
+  // Center Emoji Icon
+  ctx.font = "138px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif";
+  ctx.fillText(icon, W / 2, 265);
+
+  // Main English Slogan
+  ctx.fillStyle = themes.title;
+  ctx.font = "900 58px 'Segoe UI', 'Microsoft JhengHei', sans-serif";
+  const lines = wrapCanvasText(ctx, enTxt, W - 220);
+  const startY = lines.length === 1 ? 455 : (lines.length === 2 ? 425 : 400);
+  lines.slice(0, 3).forEach((ln, idx) => {
+    ctx.fillText(ln, W / 2, startY + idx * 74);
+  });
+
+  // Divider line
+  ctx.strokeStyle = themes.accent;
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - 120, 625);
+  ctx.lineTo(W / 2 + 120, 625);
+  ctx.stroke();
+
+  // Chinese Promise
+  if (zhTxt) {
+    ctx.fillStyle = "#475a51";
+    ctx.font = "bold 30px 'Microsoft JhengHei', sans-serif";
+    ctx.fillText(zhTxt.slice(0, 32), W / 2, 682);
+  }
+
+  // Footer
+  ctx.fillStyle = "#6c8076";
+  ctx.font = "bold 24px 'Microsoft JhengHei', sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("臺南市永康區復興國小 五年級《立足雲山看世界》", 92, H - 92);
+  ctx.textAlign = "right";
+  ctx.fillStyle = themes.title;
+  ctx.fillText("環保小英雄：" + name, W - 92, H - 92);
+}
+
+function downloadPoster() {
+  renderPoster();
+  const canvas = document.getElementById("posterCanvas");
+  const link = document.createElement("a");
+  const safeName = (document.getElementById("stuName").value.trim() || "EcoHero").replace(/[\\/:*?"<>|]/g, "_");
+  link.download = `雲山環保英語標語_${safeName}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  addScore(30);
+  earnBadge("u4", "U4 雲山環保大使");
+  speak("Congratulations! You are an Eco Hero of Yunshan!");
+}
+
+// =========================================================================
+// Boot
+// =========================================================================
+loadState();
+updatePassportUI();
+renderU1Vocab();
+renderBook();
+initStudio();
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+</script>
+</body>
+</html>
