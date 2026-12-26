@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>雲山環保特攻隊｜《立足雲山看世界》115上 互動英語教材</title>
+<title>雲山環保特攻隊｜五年級上學期《立足雲山看世界》互動英語教材</title>
 <style>
   :root {
     --bg: #f4faf5;
@@ -712,7 +712,7 @@
       <div class="brand-logo">🌿</div>
       <div>
         <h1>雲山環保特攻隊｜Eco Heroes of Yunshan</h1>
-        <p>臺南市永康區復興國小・115 上學期 五年級《立足雲山看世界》互動英語教材</p>
+        <p>臺南市永康區復興國小・五年級上學期《立足雲山看世界》互動英語教材</p>
       </div>
     </div>
     <div class="controls-bar">
@@ -1127,7 +1127,7 @@ const state = {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem("yunshan_eco_115_v1");
+    const raw = localStorage.getItem("yunshan_eco_g5s1_v1");
     if (!raw) return;
     const saved = JSON.parse(raw);
     state.score = saved.score || 0;
@@ -1137,7 +1137,7 @@ function loadState() {
 }
 function saveState() {
   try {
-    localStorage.setItem("yunshan_eco_115_v1", JSON.stringify({
+    localStorage.setItem("yunshan_eco_g5s1_v1", JSON.stringify({
       score: state.score,
       badges: state.badges,
       readPages: Array.from(state.readPages)
